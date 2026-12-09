@@ -447,7 +447,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
         <a class="btn ghost" href="https://forms.gle/gU6GHiVvMSE6y1nh9" target="_blank" rel="noopener">Fill out the intake form</a>
         <a class="btn ghost" href="#programs">See the programs</a>
       </div>
-      <p class="note">Your free workout is written for your sport and position in about 30 seconds. No payment, no commitment. Or grab the <a href="warmup.html" style="color:#fff;text-decoration:underline;font-weight:700">free 10-minute speed warm-up &rarr;</a></p>
+      <p class="note">Your free workout is written for your sport and position in about 30 seconds. No payment, no commitment. Or grab the <a href="warmup.html" style="color:#fff;text-decoration:underline;font-weight:700">free 10-minute speed warm-up &rarr;</a> &middot; <a href="#gift" style="color:#fff;text-decoration:underline;font-weight:700">Gifting it? Here is how &#127873;</a></p>
     </div>
   </div>
 
@@ -476,6 +476,22 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
         <a class="sport" href="#sample-day" data-sport="soccer" data-sport-label="Soccer" aria-label="Get a free soccer workout"><img src="assets/reel/soccer.jpg" alt="Soccer players racing for the ball" loading="lazy" style="object-position:55% 50%"><span class="sport-cap">Soccer<span>Acceleration + repeat sprints</span></span><span class="sport-go">Free soccer workout &rarr;</span></a>
         <a class="sport" href="#sample-day" data-sport="baseball" data-sport-label="Baseball or softball" aria-label="Get a free baseball workout"><img src="assets/reel/baseball.jpg" alt="Baseball runner sliding into a base" loading="lazy" style="object-position:55% 50%"><span class="sport-cap">Baseball<span>Steals + baserunning</span></span><span class="sport-go">Free baseball workout &rarr;</span></a>
       </div>
+    </section>
+
+    <section id="gift">
+      <p class="eyebrow" data-r>Holiday gift idea</p>
+      <h3 class="title" data-r>Give your athlete a faster season &#127873;</h3>
+      <p class="intro" data-r>Not another hoodie. A custom speed or vertical program written for their sport, position and schedule. Here is how to gift one:</p>
+      <ol data-r style="margin:18px 0 0;padding-left:22px;line-height:1.7;max-width:720px">
+        <li><b>Fill out the intake form</b> with your athlete's sport, position and schedule.</li>
+        <li><b>Pay securely</b> on this page (tap <b>Pay</b> at the top).</li>
+        <li><b>Their program gets written for them.</b> Print it, wrap it, or text it to them on Christmas morning.</li>
+      </ol>
+      <div data-r style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px">
+        <a class="btn" href="https://forms.gle/gU6GHiVvMSE6y1nh9" target="_blank" rel="noopener">Start the gift intake</a>
+        <a class="btn ghost" href="#pay" data-pay>Pay for a program</a>
+      </div>
+      <p class="intro" data-r style="margin-top:14px;font-size:15px">Programs from $25. Want it to be a surprise? Text 813-485-6142 and we'll coordinate.</p>
     </section>
 
     <section id="programs">
@@ -1379,6 +1395,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
     gym:"No gym needed. Every session has a version you can do on a track, a field, or at home with a few cones (shoes or water bottles work too).",
     pay:"You can pay right here on the site. Tap <b>Pay</b> at the top of the page (or <a href=\"#pay\" onclick=\"p4sGo('#pay');return false\">open payments</a>), pick your program and check out securely through Stripe.\n\nBest order: fill out the <a href=\""+FORM+"\" target=\"_blank\" rel=\"noopener\">intake form</a> first, then pay. Your plan is ready within 48 hours of your intake form.",
     methods:"Checkout is through Stripe, so you can use any major credit or debit card, Apple Pay, Google Pay, and the other options shown at checkout. Depending on your card, you may also see a pay-later option.\n\nWant to pay another way? Text "+PHONE+".",
+    gift:"Yes! A custom program makes a great gift for any athlete.\n\n1. Fill out the intake form with your athlete's sport, position and schedule.\n2. Pay on this page (tap Pay at the top).\n3. Their program gets written for them. Print it, wrap it, or text it to them.\n\nWant it to be a surprise? Text "+PHONE+" and we'll coordinate.",
     refund:"All sales are final, so we don't offer refunds. Every program is written from scratch for your athlete as soon as your intake form comes in.\n\nNot sure which plan fits? Ask before you buy: text "+PHONE+" or <a href=\"#finder\" onclick=\"p4sGo('#finder');return false\">take the 30-second quiz</a>. And if something comes up during the program, like an injury or a schedule change, text us and we'll help you adjust it.",
     secure:"Yes. Payments go through Stripe, one of the biggest payment companies in the world. Your card details go straight to Stripe, and we never see or store your card number.",
     receipt:"Stripe emails you a receipt right after you pay. If you don't see it, check your spam folder or text "+PHONE+" and we'll confirm your payment.",
@@ -1398,6 +1415,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
     contact:"Happy to help! Text or call <b>"+PHONE+"</b>, email <a href=\"mailto:"+EMAIL+"\">"+EMAIL+"</a>, or DM <a href=\"https://www.instagram.com/programmed4speed/\" target=\"_blank\" rel=\"noopener\">@programmed4speed</a>. We get back to you within 24 hours."
   };
   var RULES=[
+    [/(gift|christmas|xmas|holiday|present|stocking)/i,'gift'],
     [/(refund|money back|cancel|return policy|all sales)/i,'refund'],
     [/(receipt|invoice|confirmation email)/i,'receipt'],
     [/(secure|legit|scam|safe to pay|card info|card details)/i,'secure'],
