@@ -1541,7 +1541,10 @@ document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest('
 <style id="p4s-condense">
 main section{padding-top:clamp(36px,4.5vw,56px)!important}
 main .tickwrap{padding-top:14px!important;padding-bottom:14px!important}
-main .tickwrap.p4s-hide{display:none!important}
+main .tickwrap{display:none!important}
+.p4s-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;padding:18px max(5vw,16px);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.p4s-strip span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.p4s-strip span::before{content:'';width:7px;height:7px;border-radius:50%;background:#e63323;flex:0 0 auto}
 #pacebeeper ul li:nth-child(3),#pacebeeper ul li:nth-child(5),#pacebeeper ul li:nth-child(7){display:none}
 #gift ol{display:none}
 .p4s-acc{border:1px solid rgba(255,255,255,.14);border-radius:14px;margin-top:18px;overflow:hidden}
@@ -1574,7 +1577,7 @@ main .tickwrap.p4s-hide{display:none!important}
 <script id="p4s-condense-js">
 (()=>{try{
  /* keep only the first decorative tick strip */
- document.querySelectorAll('main > .tickwrap').forEach((t,i)=>{if(i>0)t.classList.add('p4s-hide')});
+ document.querySelectorAll('main > .tickwrap').forEach(t=>{const items=[...new Set([...t.querySelectorAll('.run span, .run > *')].map(s=>s.textContent.trim()).filter(Boolean))];const st=document.createElement('div');st.className='p4s-strip';st.innerHTML=items.map(x=>'<span>'+x.replace(/[<>&]/g,'')+'</span>').join('');t.replaceWith(st)});
  /* FAQ as tap-to-open questions */
  document.querySelectorAll('.faq').forEach(f=>{f.classList.add('p4s-faq');[...f.children].forEach(it=>{const h=it.querySelector('h4'),p=it.querySelector('p');if(!h||!p)return;const d=document.createElement('details');const s=document.createElement('summary');s.textContent=h.textContent;d.appendChild(s);[...it.children].filter(c=>c!==h).forEach(c=>d.appendChild(c));it.replaceWith(d)})});
  /* program comparison table folds away */
