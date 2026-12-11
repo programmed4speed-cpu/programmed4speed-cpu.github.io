@@ -393,6 +393,18 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
 @media (max-width:480px){.lane .wrap{gap:6px}.track{display:none}.mark{font-size:12px;margin-right:auto}.navpay,.navcta,.navcontact{font-size:10px;letter-spacing:.04em;padding:7px 8px;margin:0}.navcta .nl{display:none}.navcta .ns{display:inline}}
 @media (max-width:370px){.mark{font-size:11px}.lane .wrap{gap:5px}.navpay,.navcta,.navcontact{padding:6px 6px;font-size:9.5px}}
 @media (max-width:340px){.mark{font-size:10px}.lane .wrap{gap:4px}.navpay,.navcta,.navcontact{padding:6px 5px;font-size:9px;letter-spacing:.02em}}
+.pbbar{display:block;text-align:center;padding:10px 16px;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none}
+.pbbar b{background:#fff;color:var(--red);border-radius:999px;padding:1px 9px;margin-right:8px;font-size:12px;letter-spacing:.08em}
+.pbbar:hover{filter:brightness(1.08)}
+#pacebeeper .pbbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,40px);background:linear-gradient(135deg,rgba(225,29,42,.14),transparent 60%)}
+@media(max-width:820px){#pacebeeper .pbbox{grid-template-columns:minmax(0,1fr)}}
+#pacebeeper .pbshot{background:#c23b22;border-radius:18px;padding:22px;color:#fff;font-family:var(--display);box-shadow:0 20px 50px -20px rgba(194,59,34,.7)}
+#pacebeeper .pbshot .ph{font-weight:700;font-size:18px;opacity:.9}#pacebeeper .pbshot .ck{font-weight:900;font-size:clamp(70px,12vw,120px);line-height:1}
+#pacebeeper .pbshot .tr{height:70px;border:12px solid #962a16;border-radius:999px;background:#3d8a47;margin-top:10px;position:relative}
+#pacebeeper .pbshot .tr i{position:absolute;top:-17px;left:62%;width:20px;height:20px;border-radius:50%;background:#ffd84a;border:3px solid #1b1715}
+#pacebeeper ul{margin:14px 0 0;padding-left:20px}#pacebeeper li{margin:4px 0}
+#pacebeeper .price{font-family:var(--display);font-weight:800;font-size:22px;margin-top:16px}#pacebeeper .price span{color:var(--muted);font-weight:600;font-size:15px}
+#pacebeeper .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 
 <style>
@@ -433,6 +445,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
 </header>
 
 <main id="top">
+  <a class="pbbar" href="https://programmed4speed-cpu.github.io/pacebeeper/"><b>NEW</b>P4S Pace Beeper: hear your pace on the track. Try it &rarr;</a>
   <div class="wrap hero">
     <figure class="hero-shot" aria-hidden="true"><img src="https://images.unsplash.com/photo-1526676317768-d9b14f15615a?w=1400&q=70&auto=format&fit=crop" style="object-position:50% 18%" alt="" loading="eager"></figure>
     <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -446,6 +459,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
         <a class="btn" href="#sample-day" data-day>Get a free workout</a>
         <a class="btn ghost" href="https://forms.gle/gU6GHiVvMSE6y1nh9" target="_blank" rel="noopener">Fill out the intake form</a>
         <a class="btn ghost" href="#programs">See the programs</a>
+        <a class="btn ghost" href="#pacebeeper">New: Pace Beeper</a>
       </div>
       <p class="note">Your free workout is written for your sport and position in about 30 seconds. No payment, no commitment. Or grab the <a href="warmup.html" style="color:#fff;text-decoration:underline;font-weight:700">free 10-minute speed warm-up &rarr;</a> &middot; <a href="#gift" style="color:#fff;text-decoration:underline;font-weight:700">Gifting it? Here is how &#127873;</a></p>
     </div>
@@ -475,6 +489,29 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
         <a class="sport" href="#sample-day" data-sport="basketball" data-sport-label="Basketball" aria-label="Get a free basketball workout"><img src="assets/reel/basketball.jpg" alt="Basketball player going up for a shot" loading="lazy" style="object-position:72% 50%"><span class="sport-cap">Basketball<span>Quickness + bounce</span></span><span class="sport-go">Free basketball workout &rarr;</span></a>
         <a class="sport" href="#sample-day" data-sport="soccer" data-sport-label="Soccer" aria-label="Get a free soccer workout"><img src="assets/reel/soccer.jpg" alt="Soccer players racing for the ball" loading="lazy" style="object-position:55% 50%"><span class="sport-cap">Soccer<span>Acceleration + repeat sprints</span></span><span class="sport-go">Free soccer workout &rarr;</span></a>
         <a class="sport" href="#sample-day" data-sport="baseball" data-sport-label="Baseball or softball" aria-label="Get a free baseball workout"><img src="assets/reel/baseball.jpg" alt="Baseball runner sliding into a base" loading="lazy" style="object-position:55% 50%"><span class="sport-cap">Baseball<span>Steals + baserunning</span></span><span class="sport-go">Free baseball workout &rarr;</span></a>
+      </div>
+    </section>
+
+    <section id="pacebeeper">
+      <p class="eyebrow" data-r>New tool &middot; Beta</p>
+      <h3 class="title" data-r>P4S Pace Beeper</h3>
+      <div class="pbbox" data-r>
+        <div>
+          <p>Stop guessing your splits. Build a workout like 4x200 at 26 seconds with 5 minutes rest, press start, and your phone beeps at every mark so you know if you are ahead or behind. It runs the whole session for you.</p>
+          <ul>
+            <li>Countdown, beeps at every mark and automatic rest timers</li>
+            <li>A live track that shows exactly where your rep is run</li>
+            <li>Keeps beeping with your phone locked, with a live workout card on the lock screen</li>
+            <li>Goal-time calculator that turns a race goal into training paces</li>
+            <li>Group mode so a coach or teammate can follow your workout live</li>
+          </ul>
+          <p class="price">$2.99 one time <span>&middot; Still a work in progress, with more features coming. First users get it free: DM @programmed4speed for a code.</span></p>
+          <div class="actions">
+            <a class="btn" href="https://programmed4speed-cpu.github.io/pacebeeper/">Open the Pace Beeper</a>
+            <a class="btn ghost" href="https://ig.me/m/programmed4speed" target="_blank" rel="noopener">DM for a free code</a>
+          </div>
+        </div>
+        <div class="pbshot" aria-hidden="true"><div class="ph">REP 2 OF 4 &middot; TARGET 26.0</div><div class="ck">13.4</div><div class="ph">Next mark 150 m</div><div class="tr"><i></i></div></div>
       </div>
     </section>
 
@@ -583,7 +620,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
         <a class="btn ghost" href="warmup.html">Get the warm-up</a>
       </div>
       <div class="daycta" data-r>
-        <div><h4>Free tool: P4S Pace Beeper</h4><p>Build an interval workout like 4x200 at 26 seconds, and your phone beeps at every mark so you stay on pace. Countdown, rest timer and goal-time calculator included.</p></div>
+        <div><h4>New: P4S Pace Beeper ($2.99, first users free)</h4><p>Build an interval workout like 4x200 at 26 seconds, and your phone beeps at every mark so you stay on pace. Countdown, rest timer and goal-time calculator included.</p></div>
         <a class="btn ghost" href="https://programmed4speed-cpu.github.io/pacebeeper/">Open the Pace Beeper</a>
       </div>
     </section>
@@ -1399,6 +1436,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
     gym:"No gym needed. Every session has a version you can do on a track, a field, or at home with a few cones (shoes or water bottles work too).",
     pay:"You can pay right here on the site. Tap <b>Pay</b> at the top of the page (or <a href=\"#pay\" onclick=\"p4sGo('#pay');return false\">open payments</a>), pick your program and check out securely through Stripe.\n\nBest order: fill out the <a href=\""+FORM+"\" target=\"_blank\" rel=\"noopener\">intake form</a> first, then pay. Your plan is ready within 48 hours of your intake form.",
     methods:"Checkout is through Stripe, so you can use any major credit or debit card, Apple Pay, Google Pay, and the other options shown at checkout. Depending on your card, you may also see a pay-later option.\n\nWant to pay another way? Text "+PHONE+".",
+    beeper:"The P4S Pace Beeper beeps at every mark so you stay on pace. Build a workout like 4x200 at 26 with 5:00 rest and it runs the countdown, beeps and rest for you. It is $2.99 one time and still in beta. First users get it free, so DM @programmed4speed on Instagram for a code. Open it here: https://programmed4speed-cpu.github.io/pacebeeper/",
     gift:"Yes! A custom program makes a great gift for any athlete.\n\n1. Fill out the intake form with your athlete's sport, position and schedule.\n2. Pay on this page (tap Pay at the top).\n3. Their program gets written for them. Print it, wrap it, or text it to them.\n\nWant it to be a surprise? Text "+PHONE+" and we'll coordinate.",
     refund:"All sales are final, so we don't offer refunds. Every program is written from scratch for your athlete as soon as your intake form comes in.\n\nNot sure which plan fits? Ask before you buy: text "+PHONE+" or <a href=\"#finder\" onclick=\"p4sGo('#finder');return false\">take the 30-second quiz</a>. And if something comes up during the program, like an injury or a schedule change, text us and we'll help you adjust it.",
     secure:"Yes. Payments go through Stripe, one of the biggest payment companies in the world. Your card details go straight to Stripe, and we never see or store your card number.",
@@ -1420,6 +1458,7 @@ a.sport{display:block;color:inherit;text-decoration:none;cursor:pointer}
   };
   var RULES=[
     [/(gift|christmas|xmas|holiday|present|stocking)/i,'gift'],
+[/(pace ?beeper|beeper|pacer|pacing|split times|metronome)/i,'beeper'],
     [/(refund|money back|cancel|return policy|all sales)/i,'refund'],
     [/(receipt|invoice|confirmation email)/i,'receipt'],
     [/(secure|legit|scam|safe to pay|card info|card details)/i,'secure'],
