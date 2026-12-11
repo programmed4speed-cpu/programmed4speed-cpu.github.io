@@ -1537,5 +1537,57 @@ document.addEventListener('click',function(e){if(e.isTrusted&&e.target.closest('
   if(location.hash==='#pay') open();
 })();
 </script>
+<!-- condensed layout (Dec 2026) -->
+<style id="p4s-condense">
+main section{padding-top:clamp(36px,4.5vw,56px)!important}
+main .tickwrap{padding-top:14px!important;padding-bottom:14px!important}
+main .tickwrap.p4s-hide{display:none!important}
+#pacebeeper ul li:nth-child(3),#pacebeeper ul li:nth-child(5),#pacebeeper ul li:nth-child(7){display:none}
+#gift ol{display:none}
+.p4s-acc{border:1px solid rgba(255,255,255,.14);border-radius:14px;margin-top:18px;overflow:hidden}
+.p4s-acc>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.p4s-acc>summary::-webkit-details-marker{display:none}
+.p4s-acc>summary::after{content:'+';font-size:24px;line-height:1;opacity:.7}
+.p4s-acc[open]>summary::after{content:'–'}
+.p4s-acc>.p4s-accb{padding:0 18px 18px}
+.faq.p4s-faq{display:block!important}
+.faq.p4s-faq details{border-bottom:1px solid rgba(255,255,255,.12)}
+.faq.p4s-faq summary{list-style:none;cursor:pointer;padding:14px 4px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:12px}
+.faq.p4s-faq summary::-webkit-details-marker{display:none}
+.faq.p4s-faq summary::after{content:'+';opacity:.7;font-size:20px}
+.faq.p4s-faq details[open] summary::after{content:'–'}
+.faq.p4s-faq details p{margin:0 4px 14px;opacity:.85}
+.p4s-menu{position:relative}
+.p4s-menu>summary{list-style:none;cursor:pointer;font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;white-space:nowrap}
+.p4s-menu>summary::-webkit-details-marker{display:none}
+.p4s-menu[open]>summary{border-color:#e63323}
+.p4s-menu nav{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:#141414;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:60}
+.p4s-menu nav a{display:block;padding:10px 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;text-transform:none;letter-spacing:0}
+.p4s-menu nav a:hover{background:rgba(255,255,255,.08)}
+.p4s-ctagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.p4s-ctagrid .daycta{margin:0!important;height:100%}
+.shoot.p4s-acc{padding:0!important}
+.shoot.p4s-acc>summary{font-size:17px;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
+#pacebeeper .price{font-size:14px}
+</style>
+<script id="p4s-condense-js">
+(()=>{try{
+ /* keep only the first decorative tick strip */
+ document.querySelectorAll('main > .tickwrap').forEach((t,i)=>{if(i>0)t.classList.add('p4s-hide')});
+ /* FAQ as tap-to-open questions */
+ document.querySelectorAll('.faq').forEach(f=>{f.classList.add('p4s-faq');[...f.children].forEach(it=>{const h=it.querySelector('h4'),p=it.querySelector('p');if(!h||!p)return;const d=document.createElement('details');const s=document.createElement('summary');s.textContent=h.textContent;d.appendChild(s);[...it.children].filter(c=>c!==h).forEach(c=>d.appendChild(c));it.replaceWith(d)})});
+ /* program comparison table folds away */
+ const cmp=[...document.querySelectorAll('main section')].find(s=>/Compare the speed programs/i.test((s.querySelector('h2,h3')||{}).textContent||''));
+ if(cmp){const hd=cmp.querySelector('h2,h3');const d=document.createElement('details');d.className='p4s-acc';const s=document.createElement('summary');s.textContent='Compare the speed programs';const b=document.createElement('div');b.className='p4s-accb';[...cmp.children].forEach(c=>{if(c!==hd&&!c.classList.contains('eyebrow'))b.appendChild(c)});d.append(s,b);hd.replaceWith(d);const eb=cmp.querySelector('.eyebrow');if(eb)eb.remove()}
+ /* the Pace Beeper already has its own section: drop the duplicate promo card, put the other two side by side */
+ document.querySelectorAll('.daycta').forEach(d=>{if(/P4S Pace Beeper/.test(d.textContent))d.remove()});
+ const rest=[...document.querySelectorAll('.daycta')];if(rest.length>1){const g=document.createElement('div');g.className='p4s-ctagrid';rest[0].parentElement.insertBefore(g,rest[0]);rest.forEach(d=>g.appendChild(d))}
+ /* film checklist folds away */
+ const sh=document.querySelector('.shoot');if(sh){const h=sh.querySelector('h4');const d=document.createElement('details');d.className=sh.className+' p4s-acc';const s=document.createElement('summary');s.textContent=h?h.textContent:'How to film a clip';const b=document.createElement('div');b.className='p4s-accb';[...sh.childNodes].forEach(n=>{if(n!==h)b.appendChild(n)});d.append(s,b);sh.replaceWith(d)}
+ /* header menu */
+ const hdr=document.querySelector('header');const links=[['#programs','Programs & prices'],['#pacebeeper','P4S Pace Beeper'],['#film','Film review'],['#gift','Gift a program'],['#start','Get started']].filter(l=>document.querySelector(l[0]));
+ if(hdr&&links.length){const firstBtn=[...hdr.querySelectorAll('a,button')].find(a=>/^pay$/i.test(a.textContent.trim()));const m=document.createElement('details');m.className='p4s-menu';m.innerHTML='<summary>Menu ▾</summary><nav>'+links.map(l=>'<a href="'+l[0]+'">'+l[1]+'</a>').join('')+'</nav>';if(firstBtn&&firstBtn.parentElement)firstBtn.parentElement.insertBefore(m,firstBtn);m.addEventListener('click',e=>{if(e.target.closest('nav a'))m.open=false});document.addEventListener('click',e=>{if(m.open&&!e.target.closest('.p4s-menu'))m.open=false})}
+}catch(e){}})();
+</script>
 </body>
 </html>
